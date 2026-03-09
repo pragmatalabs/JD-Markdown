@@ -1,0 +1,306 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* macOS-style thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Draggable title bar region */
+.app-region-drag {
+  -webkit-app-region: drag;
+}
+
+.app-region-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Code block styling for preview */
+.markdown-preview pre {
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.markdown-preview img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.markdown-preview table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.markdown-preview table th,
+.markdown-preview table td {
+  border: 1px solid #d1d5db;
+  padding: 8px 12px;
+}
+
+.dark .markdown-preview table th,
+.dark .markdown-preview table td {
+  border-color: #374151;
+}
+
+/* Mermaid diagram container */
+.markdown-preview .mermaid {
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+/* KaTeX styling adjustments */
+.markdown-preview .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
+
+/* Resizable pane handle */
+.resize-handle {
+  width: 4px;
+  cursor: col-resize;
+  background: transparent;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.resize-handle:hover,
+.resize-handle.active {
+  background: #3b82f6;
+}
+
+/* CodeMirror container fit */
+.cm-editor {
+  height: 100% !important;
+}
+
+.cm-editor .cm-scroller {
+  overflow: auto !important;
+}
+
+/* ========== TipTap WYSIWYG Editor ========== */
+
+/* Base editor styles */
+.tiptap {
+  outline: none;
+  min-height: 100%;
+}
+
+/* Placeholder text */
+.tiptap p.is-editor-empty:first-child::before {
+  content: 'Start writing...';
+  color: #9ca3af;
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Code blocks */
+.tiptap pre {
+  border-radius: 8px;
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+  background: #1e293b;
+  color: #e2e8f0;
+}
+
+.dark .tiptap pre {
+  background: #0f172a;
+}
+
+.tiptap pre code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.875rem;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+}
+
+/* Task list */
+.tiptap ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.tiptap ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.tiptap ul[data-type="taskList"] li > label {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+.tiptap ul[data-type="taskList"] li > label input[type="checkbox"] {
+  accent-color: #3b82f6;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.tiptap ul[data-type="taskList"] li > div {
+  flex: 1;
+}
+
+/* Images */
+.tiptap img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+/* Tables — Notion-inspired styling */
+.tiptap table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  table-layout: fixed;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+}
+
+.dark .tiptap table {
+  border-color: #374151;
+}
+
+.tiptap table th,
+.tiptap table td {
+  border: 1px solid #e5e7eb;
+  padding: 8px 12px;
+  position: relative;
+  vertical-align: top;
+  min-width: 80px;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease;
+}
+
+.dark .tiptap table th,
+.dark .tiptap table td {
+  border-color: #374151;
+}
+
+/* Header row */
+.tiptap table th {
+  background: #f9fafb;
+  font-weight: 600;
+  text-align: left;
+}
+
+.dark .tiptap table th {
+  background: #1f2937;
+}
+
+/* Row hover */
+.tiptap table tr:hover td,
+.tiptap table tr:hover th {
+  background: #f3f4f6;
+}
+
+.dark .tiptap table tr:hover td,
+.dark .tiptap table tr:hover th {
+  background: #1f2937;
+}
+
+/* Cell selection highlight */
+.tiptap table .selectedCell {
+  background: #dbeafe !important;
+  border-color: #93c5fd;
+}
+
+.dark .tiptap table .selectedCell {
+  background: #1e3a5f !important;
+  border-color: #3b82f6;
+}
+
+/* Whole-table selection */
+.tiptap table.ProseMirror-selectednode {
+  outline: 2px solid #3b82f6;
+  outline-offset: -1px;
+}
+
+/* Column resize handle */
+.tiptap .column-resize-handle {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: transparent;
+  cursor: col-resize;
+  z-index: 20;
+}
+
+.tiptap .column-resize-handle:hover {
+  background: #3b82f6;
+}
+
+/* Resize cursor mode */
+.tiptap.resize-cursor {
+  cursor: col-resize !important;
+}
+
+/* Remove paragraph margin inside table cells */
+.tiptap table th p,
+.tiptap table td p {
+  margin: 0;
+}
+
+/* Horizontal rule */
+.tiptap hr {
+  border-color: #e5e7eb;
+  margin: 1.5rem 0;
+}
+
+.dark .tiptap hr {
+  border-color: #374151;
+}
+
+/* Blockquote */
+.tiptap blockquote {
+  border-left: 3px solid #3b82f6;
+  padding-left: 1rem;
+  color: #6b7280;
+}
+
+.dark .tiptap blockquote {
+  color: #9ca3af;
+}
+
+/* Link styling in editor */
+.tiptap a {
+  cursor: pointer;
+}
+
+/* Formatting toolbar separator */
+.toolbar-separator {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  flex-shrink: 0;
+}

@@ -1,0 +1,11 @@
+.DS_Store
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+
+# Temporary Electron Vite generated configs
+electron.vite.config.*.mjs
